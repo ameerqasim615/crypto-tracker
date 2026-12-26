@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Details | CryptoTracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261234">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Detail-page navigation keeps the chosen currency and watchlist action available. -->
+    <header class="navbar">
+        <a class="logo" href="index.html" aria-label="CryptoTracker home">
+            <span class="logo-icon">₿</span>
+            <span>Crypto<span class="yellow">Tracker</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html#markets">Markets</a>
+            <a href="index.html#trending">Trending</a>
+            <a href="index.html#watchlist">Watchlist</a>
+            <a href="index.html#news">News</a>
+        </nav>
+        <div class="nav-actions">
+            <label class="currency-picker">
+                <span class="visually-hidden">Display prices in</span>
+                <select id="currencySelect" aria-label="Display prices in">
+                    <option value="usd">USD</option>
+                    <option value="pkr">PKR</option>
+                    <option value="eur">EUR</option>
+                    <option value="gbp">GBP</option>
+                </select>
+            </label>
+            <button class="signup-btn" type="button" id="detailWatchBtn">Watchlist</button>
+        </div>
+    </header>
+
+    <main class="container coin-detail-container">
+        <a class="back-link" href="index.html#markets">← Back to markets</a>
+        <div id="apiNotice" class="api-notice" role="status" hidden></div>
+
+        <!-- JavaScript fills these sections with the selected coin's API data. -->
+        <section class="coin-detail-header" id="coinHeader">
+            <div class="loading">Loading coin details...</div>
+        </section>
+
+        <section class="coin-detail-grid">
+            <article class="detail-chart-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Price Chart</h2>
+                        <p id="chartSubtitle">Live cryptocurrency performance</p>
+                    </div>
+                    <div class="chart-tabs">
+                        <button class="time-btn" type="button" data-days="1">24H</button>
+                        <button class="time-btn active" type="button" data-days="7">7D</button>
+                        <button class="time-btn" type="button" data-days="30">1M</button>
+                        <button class="time-btn" type="button" data-days="365">1Y</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper"><canvas id="coinChart"></canvas></div>
+            </article>
+
+            <aside class="detail-stats-card">
+                <h2>Market Stats</h2>
+                <div id="coinStats" class="detail-stat-list">
+                    <div class="loading">Loading stats...</div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="detail-description-card">
+            <h2>About</h2>
+            <p id="coinDescription" class="detail-description">Loading coin information...</p>
+        </section>
+    </main>
+
+    <!-- Shared helpers and API code must load before the coin detail controller. -->
+    <script src="js/utils.js?v=20261234"></script>
+    <script src="js/api.js?v=20261234"></script>
+    <script src="js/coin.js?v=20261234"></script>
+</body>
+</html>

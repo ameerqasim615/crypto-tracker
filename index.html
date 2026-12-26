@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTracker | Cryptocurrency Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css?v=20261234">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">₿</span>
+            <span>Crypto<span class="yellow">Tracker</span></span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#" class="active">Markets</a>
+            <a href="#trending">Trending</a>
+            <a href="#watchlist">Watchlist</a>
+            <a href="#news">News</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#">Markets</a>
+        <a href="#trending">Trending</a>
+        <a href="#watchlist">Watchlist</a>
+        <a href="#news">News</a>
+    </div>
+
+    <div class="menu-modal" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle" hidden>
+        <button class="menu-modal-backdrop" type="button" data-close-modal aria-label="Close menu card"></button>
+        <section class="menu-modal-card">
+            <div class="menu-modal-header">
+                <div>
+                    <span class="eyebrow">CRYPTOTRACKER</span>
+                    <h2 id="menuModalTitle">Menu</h2>
+                </div>
+                <button class="menu-modal-close" type="button" data-close-modal aria-label="Close">×</button>
+            </div>
+            <div id="menuModalContent" class="menu-modal-content"></div>
+        </section>
+    </div>
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div>
+                <span class="eyebrow">CRYPTO MARKET OVERVIEW</span>
+                <h1>Crypto Market <span class="yellow">Today</span></h1>
+                <p>Track cryptocurrency prices, market trends and real-time performance.</p>
+            </div>
+        </section>
+
+        <!-- Search and currency controls apply to all market prices below. -->
+        <div class="hero-search">
+            <label class="search-field">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input
+                    type="search"
+                    id="coinSearch"
+                    placeholder="Search cryptocurrency..."
+                    aria-label="Search cryptocurrencies"
+                    autocomplete="off"
+                >
+            </label>
+            <label class="currency-picker">
+                <span class="visually-hidden">Display prices in</span>
+                <select id="currencySelect" aria-label="Display prices in">
+                    <option value="usd">USD</option>
+                    <option value="pkr">PKR</option>
+                    <option value="eur">EUR</option>
+                    <option value="gbp">GBP</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="data-toolbar">
+            <div id="lastUpdated" class="stat-note">Waiting for market data</div>
+            <button type="button" id="refreshBtn" class="refresh-btn">↻ Refresh</button>
+        </div>
+
+        <!-- API warnings remain visible when cached or fallback data is displayed. -->
+        <div id="apiNotice" class="api-notice" role="status" hidden></div>
+
+        <!-- MARKET STATS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Total Market Cap</span>
+                <h2 id="marketCap">--</h2>
+                <span class="stat-note">Global market value</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">24h Trading Volume</span>
+                <h2 id="volume">--</h2>
+                <span class="stat-note">Last 24 hours</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Bitcoin Dominance</span>
+                <h2 id="btcDominance">--</h2>
+                <span class="stat-note">Bitcoin share</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Active Cryptocurrencies</span>
+                <h2 id="coinCount">--</h2>
+                <span class="stat-note">Listed Assets</span>
+            </div>
+
+        </section>
+
+        <!-- MARKET CHART -->
+        <section class="chart-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Market Overview</h2>
+                    <p>Cryptocurrency market performance</p>
+                </div>
+
+                <div class="chart-tabs">
+                    <button class="time-btn active" type="button" data-days="1">24H</button>
+                    <button class="time-btn" type="button" data-days="7">7D</button>
+                    <button class="time-btn" type="button" data-days="30">1M</button>
+                    <button class="time-btn" type="button" data-days="365">1Y</button>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="marketChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- TRENDING -->
+        <section class="trending-section" id="trending">
+
+            <div class="section-header">
+                <div>
+                    <h2>Trending Coins</h2>
+                    <p>Popular cryptocurrencies in the market</p>
+                </div>
+
+                <a href="#markets" class="view-all">View All →</a>
+            </div>
+
+            <div class="trending-grid" id="trendingCoins">
+                <div class="loading">Loading trending coins...</div>
+            </div>
+
+        </section>
+
+        <!-- MARKETS TABLE -->
+        <section class="market-section" id="markets">
+
+            <div class="section-header market-heading">
+                <div>
+                    <h2>Cryptocurrency Markets</h2>
+                    <p>Explore the latest cryptocurrency prices</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th><button class="sort-btn" type="button" data-sort="name">NAME</button></th>
+                            <th><button class="sort-btn" type="button" data-sort="current_price">PRICE</button></th>
+                            <th><button class="sort-btn" type="button" data-sort="price_change_percentage_24h">24H CHANGE</button></th>
+                            <th><button class="sort-btn" type="button" data-sort="market_cap">MARKET CAP</button></th>
+                            <th><button class="sort-btn" type="button" data-sort="total_volume">24H VOLUME</button></th>
+                            <th aria-label="Watchlist">WATCH</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="coinTable">
+                        <tr>
+                            <td colspan="7" class="loading">
+                                Loading cryptocurrency data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="market-pagination" aria-label="Market table pagination">
+                <button type="button" id="prevPageBtn" class="pagination-btn" aria-label="Previous page">←</button>
+                <span id="pageIndicator" class="pagination-indicator">Page 1</span>
+                <button type="button" id="nextPageBtn" class="pagination-btn" aria-label="Next page">→</button>
+            </div>
+
+        </section>
+
+        <!-- WATCHLIST -->
+        <section class="watchlist-section" id="watchlist">
+            <div class="section-header">
+                <div>
+                    <h2>Your Watchlist</h2>
+                    <p>Keep track of your favorite cryptocurrencies</p>
+                </div>
+            </div>
+
+            <div id="watchlistCoins" class="watchlist-grid">
+                <p class="stat-note">Add coins using the star icon in the market table.</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer id="news">
+            <div class="logo">
+                <span class="logo-icon">₿</span>
+                Crypto<span class="yellow">Tracker</span>
+            </div>
+
+            <p>Track the crypto market. Stay informed. Make smarter decisions.</p>
+
+            <span class="copyright">
+                © 2026 CryptoTracker. Educational project. Not financial advice.
+            </span>
+        </footer>
+
+    </main>
+
+    <!-- Load shared helpers and API access before the dashboard controller. -->
+    <script src="js/utils.js?v=20261234"></script>
+    <script src="js/api.js?v=20261234"></script>
+    <script src="js/ui.js?v=20261234"></script>
+    <script src="js/main.js?v=20261234"></script>
+
+</body>
+</html>

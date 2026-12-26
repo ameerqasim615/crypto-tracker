@@ -1,0 +1,12 @@
+{
+  "name": "cryptotracker-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check js/api.js && node --check js/coin.js && node --check js/main.js && node --check js/ui.js && node --check js/utils.js"
+  }
+}
