@@ -1595,3 +1595,38 @@ table tbody tr:hover { background: rgba(245,197,24,0.06); }
 .currency-menu button:hover { background: rgba(245,197,24,0.12); color: #ffe27a; }
 .currency-menu button.active { background: linear-gradient(135deg,#ffd84b,#f5c518 55%,#d99300); color: #171106; }
 .currency-menu button.active small { color: #5c4300; }
+
+/* Menu drawer — portfolio style */
+.menu-modal { padding: 14px; align-items: stretch; justify-content: center; }
+.menu-modal-card {
+    width: min(420px, 100%); max-height: none; height: 100%; overflow-y: auto;
+    display: flex; flex-direction: column; border-radius: 26px; padding: 22px 20px 26px;
+    background: linear-gradient(175deg, rgba(24,30,52,0.98), rgba(8,11,22,0.99));
+    animation: menuDrawer 0.25s ease-out;
+}
+@keyframes menuDrawer { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.menu-modal-header { align-items: center; margin-bottom: 26px; }
+.menu-logo { font-size: 19px; }
+.menu-modal-close { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; }
+.menu-modal-close:hover { background: linear-gradient(135deg,#ffd84b,#d99300); color: #171106; }
+.menu-modal-content { flex: 1; display: flex; flex-direction: column; }
+.menu-main-list { display: grid; gap: 4px; }
+.menu-main-item {
+    min-height: 0; padding: 15px 16px; border: none; border-radius: 14px;
+    background: transparent; color: #e8e4d8; font-size: 16px; font-weight: 600;
+}
+.menu-main-item.active { background: rgba(255,255,255,0.07); color: #fff; }
+.menu-main-item:hover, .menu-main-item:focus-visible { background: rgba(245,197,24,0.10); color: #ffe27a; transform: none; border: none; }
+.menu-cta {
+    margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 17px; border-radius: 999px; font-weight: 800; font-size: 16px; color: #171106;
+    background: linear-gradient(120deg,#ffe27a,#f5c518 55%,#d99300);
+    box-shadow: 0 16px 38px rgba(245,197,24,0.30); transition: 0.2s;
+}
+.menu-cta:hover { filter: brightness(1.07); transform: translateY(-2px); }
+
+.coin-icon-fallback {
+    width: 32px; height: 32px; flex: 0 0 32px; display: inline-grid; place-items: center;
+    border-radius: 50%; font-weight: 800; font-size: 14px; color: #171106;
+    background: linear-gradient(135deg,#ffd84b,#d99300);
+}

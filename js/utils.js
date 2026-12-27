@@ -56,3 +56,13 @@ window.CryptoUtils = (() => {
 
     return { getCurrency, formatPrice, formatCompact, formatPercent, escapeHtml, debounce };
 })();
+// Broken coin icon -> gold letter badge (some coins have no icon anywhere).
+document.addEventListener('error', (event) => {
+    const img = event.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.iconFallback) return;
+    img.dataset.iconFallback = '1';
+    const badge = document.createElement('span');
+    badge.className = 'coin-icon-fallback';
+    badge.textContent = (img.alt || '?').trim().charAt(0).toUpperCase() || '?';
+    img.replaceWith(badge);
+}, true);

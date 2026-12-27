@@ -19,7 +19,7 @@ async function fxRate(currency) {
     return d.rates[currency.toUpperCase()] || 1;
   } catch (_) { return { pkr: 280, eur: 0.92, gbp: 0.79 }[currency] || 1; }
 }
-const icon = (sym) => `https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@master/32/color/${sym.toLowerCase()}.png`;
+const icon = (sym) => `https://assets.coincap.io/assets/icons/${sym.toLowerCase()}@2x.png`;
 function loreCoin(c, rate) {
   return {
     id: c.nameid, symbol: c.symbol.toLowerCase(), name: c.name,
@@ -99,9 +99,9 @@ export async function onRequestGet(context) {
   const path = (context.params.path || []).join('/');
   if (!ALLOWED.some((re) => re.test(path))) return Response.json({ error: 'Not allowed' }, { status: 404 });
   const ttl = path === 'coins/markets' || path.endsWith('/market_chart') ? 60 : 300;
-  const cache = caches.default;
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
   const cacheKey = new Request(url.toString());
-  const hit = await cache.match(cacheKey);
+  const hit = cache ? await cache.match(cacheKey) : null;
   if (hit) {
     const res = new Response(hit.body, hit);
     res.headers.set('X-Data-Source', 'cache');
@@ -122,7 +122,7 @@ export async function onRequestGet(context) {
       return Response.json({ error: 'Live price sources unavailable', detail: String(e && e.message || e) }, { status: 502 });
     }
   }
-  context.waitUntil(cache.put(cacheKey, new Response(body, {
+  if (cache) context.waitUntil(cache.put(cacheKey, new Response(body, {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${ttl}` },
   })));
   return new Response(body, { status, headers: {

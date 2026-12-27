@@ -407,12 +407,13 @@ window.addEventListener('DOMContentLoaded', () => {
     function openMainMenu() {
         menuModalTitle.textContent = 'Menu';
         menuModalContent.innerHTML = `
-            <div class="menu-main-list">
-                <a class="menu-main-item" href="index.html#markets"><span>Markets</span><span>›</span></a>
-                <a class="menu-main-item" href="index.html#trending"><span>Trending</span><span>›</span></a>
-                <a class="menu-main-item" href="index.html#watchlist"><span>Watchlist</span><span>›</span></a>
-                <a class="menu-main-item" href="index.html#news"><span>News</span><span>›</span></a>
-            </div>`;
+            <nav class="menu-main-list">
+                <a class="menu-main-item active" href="index.html#markets"><span>Markets</span></a>
+                <a class="menu-main-item" href="index.html#trending"><span>Trending</span></a>
+                <a class="menu-main-item" href="index.html#watchlist"><span>Watchlist</span></a>
+                <a class="menu-main-item" href="index.html#news"><span>News</span></a>
+            </nav>
+            <a class="menu-cta" href="index.html#markets">Live Markets <span>→</span></a>`;
         menuModal.hidden = false;
         document.body.classList.add('modal-open');
         menuModal.querySelector('.menu-modal-close').focus();
