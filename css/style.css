@@ -1681,3 +1681,7 @@ table tbody tr:hover { background: rgba(245,197,24,0.06); }
 .menu-main-item:focus-visible {
     background: rgba(255,255,255,0.07); color: #fff; border: none; transform: none;
 }
+
+/* Hide browser's built-in search X — only our gold X shows */
+#coinSearch::-webkit-search-cancel-button,
+#coinSearch::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
