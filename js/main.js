@@ -290,13 +290,21 @@ window.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === hash));
     }
     navLinks.forEach(link => link.addEventListener('click', () => setActiveNav(link.getAttribute('href'))));
-    const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) setActiveNav('#' + entry.target.id); });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    ['markets', 'trending', 'watchlist', 'news'].forEach(id => {
-        const section = document.getElementById(id);
-        if (section) sectionObserver.observe(section);
-    });
+    // Scrollspy: mark = last section whose top passed the middle of the screen.
+    const spySections = ['trending', 'markets', 'watchlist', 'news']
+        .map(id => document.getElementById(id)).filter(Boolean);
+    function updateActiveOnScroll() {
+        const middle = window.innerHeight * 0.45;
+        let current = 'markets';
+        spySections.forEach(section => {
+            if (section.getBoundingClientRect().top <= middle) current = section.id;
+        });
+        // Page bottom always means the last section (News/footer area -> Watchlist above it).
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'news';
+        setActiveNav('#' + current);
+    }
+    window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+    updateActiveOnScroll();
 
     document.getElementById('menuToggle').addEventListener('click', event => {
         event.currentTarget.setAttribute('aria-expanded', 'true');
