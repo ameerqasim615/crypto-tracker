@@ -151,14 +151,7 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Persist the selected denomination and reload the detail values in that currency.
-    const currencySelect = document.getElementById('currencySelect');
-    currencySelect.value = currency;
-    currencySelect.addEventListener('change', () => {
-        currency = currencySelect.value;
-        localStorage.setItem('crypto-currency', currency);
-        init();
-    });
+    // Currency is chosen on the homepage and reused here (no header selector).
 
     // Load this coin's data first, then its chart, and report any fallback clearly.
     async function init() {
