@@ -284,6 +284,20 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Header nav: selected (active) mark follows the clicked / visible section.
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    function setActiveNav(hash) {
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === hash));
+    }
+    navLinks.forEach(link => link.addEventListener('click', () => setActiveNav(link.getAttribute('href'))));
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) setActiveNav('#' + entry.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['markets', 'trending', 'watchlist', 'news'].forEach(id => {
+        const section = document.getElementById(id);
+        if (section) sectionObserver.observe(section);
+    });
+
     document.getElementById('menuToggle').addEventListener('click', event => {
         event.currentTarget.setAttribute('aria-expanded', 'true');
         openMainMenu();
