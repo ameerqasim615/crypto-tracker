@@ -151,7 +151,14 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Currency is chosen on the homepage and reused here (no header selector).
+    // Currency selector sits below the header; changing it reloads values.
+    const currencySelect = document.getElementById('currencySelect');
+    currencySelect.value = currency;
+    currencySelect.addEventListener('change', () => {
+        currency = currencySelect.value;
+        localStorage.setItem('crypto-currency', currency);
+        init();
+    });
 
     // Load this coin's data first, then its chart, and report any fallback clearly.
     async function init() {

@@ -1740,3 +1740,11 @@ body { background-color: #0a0e1a; overscroll-behavior-y: none; }
         background: linear-gradient(160deg, #141a30, #0d1224);
     }
 }
+
+/* Coin page: currency selector below header */
+.detail-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.detail-toolbar .currency-picker select {
+    min-height: 44px; min-width: 96px; padding: 0 14px; border-radius: 14px; cursor: pointer;
+    background: rgba(13,18,36,0.92); border: 1px solid rgba(245,197,24,0.35);
+    color: #fff7dd; font: 700 13px 'Inter', sans-serif;
+}

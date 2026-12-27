@@ -6,7 +6,7 @@
     <title>Coin Details | CryptoTracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=mobile-1">
+    <link rel="stylesheet" href="css/style.css?v=mobile-2">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -28,7 +28,18 @@
     </header>
 
     <main class="container coin-detail-container">
-        <a class="back-link" href="index.html#markets">← Back to markets</a>
+        <div class="detail-toolbar">
+            <a class="back-link" href="index.html#markets">← Back to markets</a>
+            <label class="currency-picker">
+                <span class="visually-hidden">Display prices in</span>
+                <select id="currencySelect" aria-label="Display prices in">
+                    <option value="usd">USD</option>
+                    <option value="pkr">PKR</option>
+                    <option value="eur">EUR</option>
+                    <option value="gbp">GBP</option>
+                </select>
+            </label>
+        </div>
         <div id="apiNotice" class="api-notice" role="status" hidden></div>
 
         <!-- JavaScript fills these sections with the selected coin's API data. -->
