@@ -74,8 +74,8 @@ window.addEventListener('DOMContentLoaded', () => {
         if (typeof Chart === 'undefined') return;
         const context = document.getElementById('coinChart').getContext('2d');
         const gradient = context.createLinearGradient(0, 0, 0, 300);
-        gradient.addColorStop(0, 'rgba(105, 160, 255, 0.34)');
-        gradient.addColorStop(1, 'rgba(72, 120, 210, 0)');
+        gradient.addColorStop(0, 'rgba(245, 197, 24, 0.34)');
+        gradient.addColorStop(1, 'rgba(217, 147, 0, 0)');
         const labels = prices.map(([timestamp]) => new Date(timestamp).toLocaleString([], {
             month: 'short',
             day: 'numeric',
@@ -91,7 +91,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 datasets: [{
                     label: coinData?.name || 'Coin',
                     data: prices.map(([, value]) => value),
-                    borderColor: '#85b1ff',
+                    borderColor: '#f5c518',
                     backgroundColor: gradient,
                     fill: true,
                     pointRadius: 0,

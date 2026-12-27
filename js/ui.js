@@ -122,9 +122,9 @@ window.CryptoUI = (() => {
         const canvas = document.getElementById('marketChart');
         const context = canvas.getContext('2d');
         const gradient = context.createLinearGradient(0, 0, 0, 300);
-        gradient.addColorStop(0, 'rgba(105, 160, 255, 0.34)');
-        gradient.addColorStop(0.55, 'rgba(72, 120, 210, 0.10)');
-        gradient.addColorStop(1, 'rgba(72, 120, 210, 0)');
+        gradient.addColorStop(0, 'rgba(245, 197, 24, 0.34)');
+        gradient.addColorStop(0.55, 'rgba(217, 147, 0, 0.10)');
+        gradient.addColorStop(1, 'rgba(217, 147, 0, 0)');
         const labels = prices.map(([timestamp]) => {
             const date = new Date(timestamp);
             return days === 1
@@ -141,7 +141,7 @@ window.CryptoUI = (() => {
                 datasets: [{
                     label: `Bitcoin (${utils.getCurrency().toUpperCase()})`,
                     data: values,
-                    borderColor: '#85b1ff',
+                    borderColor: '#f5c518',
                     backgroundColor: gradient,
                     fill: true,
                     pointRadius: 0,
