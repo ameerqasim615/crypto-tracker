@@ -1703,3 +1703,8 @@ table tbody tr:hover { background: rgba(245,197,24,0.06); }
 .news-meta { color: #f5c518; font-size: 12px; font-weight: 700; }
 @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .news-grid { grid-template-columns: 1fr; } }
+
+/* Footer text sits at the very bottom */
+footer { padding: 30px 0 14px; margin-bottom: 0; }
+.copyright { display: block; margin-top: 10px; }
+main { padding-bottom: 0; }
