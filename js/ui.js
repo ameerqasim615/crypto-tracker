@@ -103,7 +103,7 @@ export function renderWatchlist(coins, watchlist, onRemove) {
     container.innerHTML = watched.map(coin => {
         const change = Number(coin.price_change_percentage_24h);
         return `
-            <article class="watch-item">
+            <article class="watch-item" data-coin="${escapeHtml(coin.id)}" title="Open ${escapeHtml(coin.name)} chart">
                 <div class="coin-info">
                     <img src="${escapeHtml(coin.image)}" alt="${escapeHtml(coin.name)}">
                     <div><a class="coin-name coin-link" href="coin.html?id=${encodeURIComponent(coin.id)}">${escapeHtml(coin.name)}</a><div class="${change >= 0 ? 'positive' : 'negative'}">${formatPercent(change)}</div></div>
@@ -113,7 +113,16 @@ export function renderWatchlist(coins, watchlist, onRemove) {
     }).join('');
 
     container.querySelectorAll('[data-remove]').forEach(button => {
-        button.addEventListener('click', () => onRemove(button.dataset.remove));
+        button.addEventListener('click', event => {
+            event.stopPropagation();
+            onRemove(button.dataset.remove);
+        });
+    });
+    // Clicking a watchlist coin opens its detail page with the price graph.
+    container.querySelectorAll('.watch-item[data-coin]').forEach(card => {
+        card.addEventListener('click', () => {
+            window.location.href = `coin.html?id=${encodeURIComponent(card.dataset.coin)}`;
+        });
     });
 }
 
