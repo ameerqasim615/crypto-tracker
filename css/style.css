@@ -1659,11 +1659,11 @@ table tbody tr:hover { background: rgba(245,197,24,0.06); }
 .search-field { position: relative; }
 .clear-search-btn {
     position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 2;
-    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    padding: 4px 10px; border-radius: 999px; font-size: 14px; line-height: 1.4; cursor: pointer;
     background: rgba(245,197,24,0.12); border: 1px solid rgba(245,197,24,0.45);
     color: #ffe27a; font: 700 12px 'Inter', sans-serif; white-space: nowrap;
 }
 .clear-search-btn:hover { background: linear-gradient(135deg,#ffd84b,#d99300); color: #171106; }
 .clear-search-btn[hidden] { display: none; }
 
-.search-field #coinSearch { padding-right: 96px; }
+.search-field #coinSearch { padding-right: 52px; }
