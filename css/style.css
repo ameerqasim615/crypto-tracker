@@ -1667,3 +1667,17 @@ table tbody tr:hover { background: rgba(245,197,24,0.06); }
 .clear-search-btn[hidden] { display: none; }
 
 .search-field #coinSearch { padding-right: 52px; }
+
+/* Header nav: hover style = selected (active) style */
+.nav-links a { padding: 9px 16px; border-radius: 999px; transition: 0.2s; }
+.nav-links a.active,
+.nav-links a:hover {
+    background: linear-gradient(135deg,#ffd84b,#f5c518 55%,#d99300);
+    color: #171106; font-weight: 700;
+    box-shadow: 0 8px 22px rgba(245,197,24,0.30);
+}
+.menu-main-item.active,
+.menu-main-item:hover,
+.menu-main-item:focus-visible {
+    background: rgba(255,255,255,0.07); color: #fff; border: none; transform: none;
+}
