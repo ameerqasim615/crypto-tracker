@@ -5,6 +5,18 @@ charts and coin detail pages, in USD / PKR / EUR / GBP.
 
 **Live site:** https://crypto-tracker-gray-mu.vercel.app
 
+## Modular JavaScript structure
+
+The frontend uses proper ES modules with named imports/exports:
+
+- `js/api.js` — API requests with `fetch()`, `async/await`, `response.ok`,
+  `response.json()` and try-catch error handling with fallback data.
+- `js/ui.js` — UI rendering, DOM updates, loading state and error state.
+- `js/utils.js` — reusable formatting/escaping/debounce utilities.
+- `js/main.js` — main application logic (loaded with `type="module"`),
+  including dynamic search, Clear button and Retry handling.
+- `js/coin.js` — coin detail page logic (also an ES module).
+
 ## Live prices
 
 The site calls a same-origin `/api/v3/*` proxy (Cloudflare Worker in production,

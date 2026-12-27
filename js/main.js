@@ -1,7 +1,9 @@
+// js/main.js — main application logic (ES module entry point).
+import { getMarkets, getTrendingMarkets, getGlobal, getTrending, getMarketChart } from './api.js';
+import { renderGlobal, renderTrending, renderTable, renderWatchlist, renderChart, showDataStatus, showApiNotice, showLoading, hideLoading, showError, hideError } from './ui.js';
+import { escapeHtml, formatPrice, formatPercent, debounce } from './utils.js';
+
 window.addEventListener('DOMContentLoaded', () => {
-    const api = window.CryptoApi;
-    const ui = window.CryptoUI;
-    const utils = window.CryptoUtils;
 
     let coins = [];
     let trendingCoins = [];
@@ -58,7 +60,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
         saveWatchlist();
         renderMarket();
-        ui.renderWatchlist(coins, watchlist, toggleWatchlist);
+        renderWatchlist(coins, watchlist, toggleWatchlist);
     }
 
     // Apply the current name/symbol search, then sort the matching market rows.
@@ -92,7 +94,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const totalPages = Math.max(1, Math.ceil(filtered.length / COINS_PER_PAGE));
         if (currentPage > totalPages) currentPage = totalPages;
         const start = (currentPage - 1) * COINS_PER_PAGE;
-        ui.renderTable(filtered.slice(start, start + COINS_PER_PAGE), watchlist, toggleWatchlist);
+        renderTable(filtered.slice(start, start + COINS_PER_PAGE), watchlist, toggleWatchlist);
 
         const indicator = document.getElementById('pageIndicator');
         const previous = document.getElementById('prevPageBtn');
@@ -146,8 +148,8 @@ window.addEventListener('DOMContentLoaded', () => {
     // Refresh the chart data and return its source status to the main refresh flow.
     async function loadChart(days = chartDays) {
         chartDays = days;
-        const result = await api.getMarketChart(days, currency);
-        ui.renderChart(result.data, days);
+        const result = await getMarketChart(days, currency);
+        renderChart(result.data, days);
         return result;
     }
 
@@ -160,24 +162,26 @@ window.addEventListener('DOMContentLoaded', () => {
             refreshButton.disabled = true;
             refreshButton.textContent = '↻ Updating...';
             document.getElementById('apiNotice').hidden = true;
+            hideError();
+            showLoading(coins.length ? 'Refreshing live crypto prices...' : 'Loading live crypto prices...');
         }
 
         try {
-            const marketResult = await api.getMarkets(force, currency);
+            const marketResult = await getMarkets(force, currency);
             if (pricesOnly) {
                 if (marketResult.isFallback && coins.length) {
-                    ui.showApiNotice(['Price refresh failed. Showing the most recent available coin prices.']);
+                    showApiNotice(['Price refresh failed. Showing the most recent available coin prices.']);
                     return;
                 }
 
                 coins = marketResult.data;
                 syncTrendingPrices();
-                ui.renderTrending(trendingCoins, otherFeedsFallback);
+                renderTrending(trendingCoins, otherFeedsFallback);
                 renderMarket();
-                ui.renderWatchlist(coins, watchlist, toggleWatchlist);
+                renderWatchlist(coins, watchlist, toggleWatchlist);
                 const isStale = marketResult.isStale || otherFeedsStale;
-                ui.showDataStatus(otherFeedsFallback, new Date(), isStale);
-                ui.showApiNotice(otherFeedsFallback
+                showDataStatus(otherFeedsFallback, new Date(), isStale);
+                showApiNotice(otherFeedsFallback
                     ? ['Coin prices updated. Some other market feeds are still using fallback data.']
                     : isStale
                         ? ['CoinGecko is rate-limited; recently cached live data is being shown.']
@@ -186,8 +190,8 @@ window.addEventListener('DOMContentLoaded', () => {
             }
 
             const [globalResult, trendingResult, chartResult] = await Promise.all([
-                api.getGlobal(force, currency),
-                api.getTrending(force),
+                getGlobal(force, currency),
+                getTrending(force),
                 loadChart(chartDays)
             ]);
             const chartFallback = chartResult.isFallback;
@@ -197,16 +201,16 @@ window.addEventListener('DOMContentLoaded', () => {
                 .slice(0, 8)
                 .map(coin => coin.id)
                 .filter(id => !listedIds.has(id));
-            const trendingMarketsResult = await api.getTrendingMarkets(missingTrendingIds, currency, force);
+            const trendingMarketsResult = await getTrendingMarkets(missingTrendingIds, currency, force);
 
             coins = marketResult.data;
             trendingCoins = trendingResult.data;
             trendingMarketCoins = trendingMarketsResult.data;
             syncTrendingPrices();
-            ui.renderGlobal(globalResult.data, currency);
-            ui.renderTrending(trendingCoins, trendingResult.isFallback || trendingMarketsResult.isFallback);
+            renderGlobal(globalResult.data, currency);
+            renderTrending(trendingCoins, trendingResult.isFallback || trendingMarketsResult.isFallback);
             renderMarket();
-            ui.renderWatchlist(coins, watchlist, toggleWatchlist);
+            renderWatchlist(coins, watchlist, toggleWatchlist);
 
             const isFallback = marketResult.isFallback || globalResult.isFallback ||
                 trendingResult.isFallback || trendingMarketsResult.isFallback || chartFallback;
@@ -216,7 +220,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 trendingMarketsResult.isFallback || chartFallback;
             otherFeedsStale = globalResult.isStale || trendingResult.isStale ||
                 trendingMarketsResult.isStale || chartResult.isStale;
-            ui.showDataStatus(isFallback, new Date(), isStale);
+            showDataStatus(isFallback, new Date(), isStale);
 
             const notices = [];
             if (isFallback) {
@@ -234,8 +238,13 @@ window.addEventListener('DOMContentLoaded', () => {
             } else if (isStale) {
                 notices.push('CoinGecko is rate-limited; recently cached live data is being shown.');
             }
-            ui.showApiNotice(notices);
+            showApiNotice(notices);
+            hideError();
+        } catch (error) {
+            // Dedicated error state with Retry; existing data stays on screen.
+            showError(error?.message || 'Failed to load cryptocurrency data. Please try again.');
         } finally {
+            hideLoading();
             isRefreshing = false;
             if (!pricesOnly) {
                 refreshButton.disabled = false;
@@ -244,11 +253,28 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    document.getElementById('coinSearch').addEventListener('input', utils.debounce(event => {
+    const searchInput = document.getElementById('coinSearch');
+    const clearSearchBtn = document.getElementById('clearSearch');
+    // Dynamic, case-insensitive search by coin name or symbol.
+    searchInput.addEventListener('input', debounce(event => {
         searchQuery = event.target.value;
+        clearSearchBtn.hidden = !event.target.value;
         currentPage = 1;
         renderMarket();
     }));
+    // Clear: empty the input, restore the full market list, reset filters/pagination.
+    clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        sortKey = 'market_cap_rank';
+        sortDirection = 'asc';
+        currentPage = 1;
+        clearSearchBtn.hidden = true;
+        renderMarket();
+        searchInput.focus();
+    });
+    // Retry button in the error state re-runs the full data load.
+    document.getElementById('retryBtn').addEventListener('click', () => refresh(true));
 
     const searchToggle = document.getElementById('searchToggle');
     if (searchToggle) {
@@ -360,9 +386,9 @@ window.addEventListener('DOMContentLoaded', () => {
                     const changeClass = Number(change) >= 0 ? 'positive' : 'negative';
                     return `<a class="menu-card-row" href="coin.html?id=${encodeURIComponent(coin.id)}">
                         <span class="menu-card-rank">${index + 1}</span>
-                        ${image ? `<img src="${utils.escapeHtml(image)}" alt="${utils.escapeHtml(name)}">` : ''}
-                        <span class="menu-card-name"><strong>${utils.escapeHtml(name)}</strong><small>${utils.escapeHtml(symbol)}</small></span>
-                        <span class="menu-card-value"><strong>${utils.formatPrice(price)}</strong><small class="${changeClass}">${utils.formatPercent(change)}</small></span>
+                        ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}">` : ''}
+                        <span class="menu-card-name"><strong>${escapeHtml(name)}</strong><small>${escapeHtml(symbol)}</small></span>
+                        <span class="menu-card-value"><strong>${formatPrice(price)}</strong><small class="${changeClass}">${formatPercent(change)}</small></span>
                     </a>`;
                 }).join('')}</div>`
                 : '<p class="stat-note">Trending coins are still loading.</p>';
@@ -373,9 +399,9 @@ window.addEventListener('DOMContentLoaded', () => {
                 ? `<div class="menu-card-list">${watched.map(coin => {
                     const change = Number(coin.price_change_percentage_24h);
                     return `<a class="menu-card-row" href="coin.html?id=${encodeURIComponent(coin.id)}">
-                        <img src="${utils.escapeHtml(coin.image)}" alt="${utils.escapeHtml(coin.name)}">
-                        <span class="menu-card-name"><strong>${utils.escapeHtml(coin.name)}</strong><small>${utils.escapeHtml(coin.symbol.toUpperCase())}</small></span>
-                        <span class="menu-card-value"><strong>${utils.formatPrice(coin.current_price)}</strong><small class="${change >= 0 ? 'positive' : 'negative'}">${utils.formatPercent(change)}</small></span>
+                        <img src="${escapeHtml(coin.image)}" alt="${escapeHtml(coin.name)}">
+                        <span class="menu-card-name"><strong>${escapeHtml(coin.name)}</strong><small>${escapeHtml(coin.symbol.toUpperCase())}</small></span>
+                        <span class="menu-card-value"><strong>${formatPrice(coin.current_price)}</strong><small class="${change >= 0 ? 'positive' : 'negative'}">${formatPercent(change)}</small></span>
                     </a>`;
                 }).join('')}</div>`
                 : '<p class="stat-note">Your watchlist is empty. Add coins using the star icon in the market table.</p>';
@@ -448,8 +474,8 @@ window.addEventListener('DOMContentLoaded', () => {
         const button = document.getElementById(id);
         if (button) {
             button.addEventListener('click', () => {
-                ui.showApiNotice(['Account services are not included in this market-tracking demo.']);
-                window.setTimeout(() => ui.showApiNotice([]), 3500);
+                showApiNotice(['Account services are not included in this market-tracking demo.']);
+                window.setTimeout(() => showApiNotice([]), 3500);
             });
         }
     });

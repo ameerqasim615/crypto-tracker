@@ -1,9 +1,11 @@
+// js/coin.js — coin detail page logic (ES module entry point).
+import { getCoin, getCoinChart } from './api.js';
+import { getCurrency, formatPrice, formatCompact, formatPercent, escapeHtml } from './utils.js';
+
 window.addEventListener('DOMContentLoaded', () => {
-    const api = window.CryptoApi;
-    const utils = window.CryptoUtils;
     const params = new URLSearchParams(window.location.search);
     const coinId = params.get('id') || 'bitcoin';
-    let currency = utils.getCurrency();
+    let currency = getCurrency();
     let chartDays = 7;
     let chart;
     let coinData;
@@ -34,15 +36,15 @@ window.addEventListener('DOMContentLoaded', () => {
         document.title = `${coin.name} Price | CryptoTracker`;
         document.getElementById('coinHeader').innerHTML = `
             <div class="detail-identity">
-                ${image ? `<img src="${utils.escapeHtml(image)}" alt="${utils.escapeHtml(coin.name)}">` : ''}
+                ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(coin.name)}">` : ''}
                 <div>
-                    <span class="detail-symbol">${utils.escapeHtml((coin.symbol || '').toUpperCase())}</span>
-                    <h1>${utils.escapeHtml(coin.name)}</h1>
+                    <span class="detail-symbol">${escapeHtml((coin.symbol || '').toUpperCase())}</span>
+                    <h1>${escapeHtml(coin.name)}</h1>
                 </div>
             </div>
             <div class="detail-price-block">
-                <span class="detail-price">${utils.formatPrice(currentPrice)}</span>
-                <span class="${changeClass}">${utils.formatPercent(change)}</span>
+                <span class="detail-price">${formatPrice(currentPrice)}</span>
+                <span class="${changeClass}">${formatPercent(change)}</span>
             </div>
             ${isFallback
                 ? '<span class="fallback-label">Fallback data</span>'
@@ -50,12 +52,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('coinStats').innerHTML = `
             <div class="detail-stat"><span>Market Rank</span><strong>#${coin.market_cap_rank || '--'}</strong></div>
-            <div class="detail-stat"><span>Market Cap</span><strong>${utils.formatCompact(market.market_cap?.[currency], currency)}</strong></div>
-            <div class="detail-stat"><span>24h Volume</span><strong>${utils.formatCompact(market.total_volume?.[currency], currency)}</strong></div>
-            <div class="detail-stat"><span>24h High</span><strong>${utils.formatPrice(market.high_24h?.[currency], currency)}</strong></div>
-            <div class="detail-stat"><span>24h Low</span><strong>${utils.formatPrice(market.low_24h?.[currency], currency)}</strong></div>
+            <div class="detail-stat"><span>Market Cap</span><strong>${formatCompact(market.market_cap?.[currency], currency)}</strong></div>
+            <div class="detail-stat"><span>24h Volume</span><strong>${formatCompact(market.total_volume?.[currency], currency)}</strong></div>
+            <div class="detail-stat"><span>24h High</span><strong>${formatPrice(market.high_24h?.[currency], currency)}</strong></div>
+            <div class="detail-stat"><span>24h Low</span><strong>${formatPrice(market.low_24h?.[currency], currency)}</strong></div>
             <div class="detail-stat"><span>Circulating Supply</span><strong>${market.circulating_supply ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(market.circulating_supply)} ${coin.symbol.toUpperCase()}` : '--'}</strong></div>
-            <div class="detail-stat"><span>All-Time High</span><strong>${utils.formatPrice(market.ath?.[currency], currency)}</strong></div>`;
+            <div class="detail-stat"><span>All-Time High</span><strong>${formatPrice(market.ath?.[currency], currency)}</strong></div>`;
 
         let description = '';
         if (coin.description?.en) {
@@ -105,11 +107,11 @@ window.addEventListener('DOMContentLoaded', () => {
                 interaction: { intersect: false, mode: 'index' },
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: { label: item => utils.formatPrice(item.parsed.y) } }
+                    tooltip: { callbacks: { label: item => formatPrice(item.parsed.y) } }
                 },
                 scales: {
                     x: { ticks: { color: '#848e9c', maxTicksLimit: 7 }, grid: { display: false } },
-                    y: { ticks: { color: '#848e9c', callback: value => utils.formatCompact(value) }, grid: { color: '#2b3139' } }
+                    y: { ticks: { color: '#848e9c', callback: value => formatCompact(value) }, grid: { color: '#2b3139' } }
                 }
             }
         });
@@ -121,7 +123,7 @@ window.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.time-btn').forEach(button => {
             button.disabled = true;
         });
-        const result = await api.getCoinChart(coinId, days, currency);
+        const result = await getCoinChart(coinId, days, currency);
         renderChart(result.data);
         document.getElementById('chartSubtitle').textContent =
             result.isFallback
@@ -161,7 +163,7 @@ window.addEventListener('DOMContentLoaded', () => {
     // Load this coin's data first, then its chart, and report any fallback clearly.
     async function init() {
         updateWatchButton();
-        const coinResult = await api.getCoin(coinId, currency);
+        const coinResult = await getCoin(coinId, currency);
         if (!coinResult.data) {
             document.getElementById('coinHeader').innerHTML =
                 '<div class="loading">Coin details could not be loaded. Please return to the market.</div>';

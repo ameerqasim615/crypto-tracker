@@ -79,6 +79,7 @@
                     aria-label="Search cryptocurrencies"
                     autocomplete="off"
                 >
+                <button type="button" id="clearSearch" class="clear-search-btn" aria-label="Clear search" hidden>Clear ✕</button>
             </label>
             <div class="currency-picker" id="currencyPicker">
                 <button type="button" class="currency-btn" id="currencyBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Display prices in">
@@ -91,6 +92,16 @@
                     <button type="button" role="option" data-currency="gbp">GBP <small>£</small></button>
                 </div>
             </div>
+        </div>
+
+        <div id="loadingState" class="loading-state" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="loading-text">Loading live crypto prices...</span>
+        </div>
+
+        <div id="errorState" class="error-state" role="alert" hidden>
+            <p class="error-text">Something went wrong while loading market data.</p>
+            <button type="button" id="retryBtn" class="retry-btn">↻ Retry</button>
         </div>
 
         <div class="data-toolbar">
@@ -243,10 +254,7 @@
     </main>
 
     <!-- Load shared helpers and API access before the dashboard controller. -->
-    <script src="js/utils.js?v=midnight-gold-4"></script>
-    <script src="js/api.js?v=midnight-gold-4"></script>
-    <script src="js/ui.js?v=midnight-gold-4"></script>
-    <script src="js/main.js?v=midnight-gold-4"></script>
+    <script type="module" src="js/main.js?v=modules-1"></script>
 
 </body>
 </html>
