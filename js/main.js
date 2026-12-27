@@ -295,7 +295,7 @@ window.addEventListener('DOMContentLoaded', () => {
         .map(id => document.getElementById(id)).filter(Boolean);
     function updateActiveOnScroll() {
         const middle = window.innerHeight * 0.45;
-        let current = 'markets';
+        let current = 'trending';
         spySections.forEach(section => {
             if (section.getBoundingClientRect().top <= middle) current = section.id;
         });
