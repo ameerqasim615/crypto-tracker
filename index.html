@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css?v=midnight-gold-1">
+    <link rel="stylesheet" href="css/style.css?v=midnight-gold-2">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -82,15 +82,17 @@
                     autocomplete="off"
                 >
             </label>
-            <label class="currency-picker">
-                <span class="visually-hidden">Display prices in</span>
-                <select id="currencySelect" aria-label="Display prices in">
-                    <option value="usd">USD</option>
-                    <option value="pkr">PKR</option>
-                    <option value="eur">EUR</option>
-                    <option value="gbp">GBP</option>
-                </select>
-            </label>
+            <div class="currency-picker" id="currencyPicker">
+                <button type="button" class="currency-btn" id="currencyBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Display prices in">
+                    <span id="currencyLabel">USD</span><span class="currency-caret">▾</span>
+                </button>
+                <div class="currency-menu" id="currencyMenu" role="listbox" hidden>
+                    <button type="button" role="option" data-currency="usd">USD <small>$</small></button>
+                    <button type="button" role="option" data-currency="pkr">PKR <small>Rs</small></button>
+                    <button type="button" role="option" data-currency="eur">EUR <small>€</small></button>
+                    <button type="button" role="option" data-currency="gbp">GBP <small>£</small></button>
+                </div>
+            </div>
         </div>
 
         <div class="data-toolbar">
@@ -243,10 +245,10 @@
     </main>
 
     <!-- Load shared helpers and API access before the dashboard controller. -->
-    <script src="js/utils.js?v=midnight-gold-1"></script>
-    <script src="js/api.js?v=midnight-gold-1"></script>
-    <script src="js/ui.js?v=midnight-gold-1"></script>
-    <script src="js/main.js?v=midnight-gold-1"></script>
+    <script src="js/utils.js?v=midnight-gold-2"></script>
+    <script src="js/api.js?v=midnight-gold-2"></script>
+    <script src="js/ui.js?v=midnight-gold-2"></script>
+    <script src="js/main.js?v=midnight-gold-2"></script>
 
 </body>
 </html>

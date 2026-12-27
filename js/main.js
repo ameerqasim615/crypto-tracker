@@ -102,14 +102,45 @@ window.addEventListener('DOMContentLoaded', () => {
         next.disabled = currentPage >= totalPages;
     }
 
-    // Save currency changes before reloading all currency-dependent data.
-    const currencySelect = document.getElementById('currencySelect');
-    currencySelect.value = currency;
-    currencySelect.addEventListener('change', () => {
-        currency = currencySelect.value;
+    // Custom Midnight Gold currency dropdown (native select popups ignore theme).
+    const currencyBtn = document.getElementById('currencyBtn');
+    const currencyMenu = document.getElementById('currencyMenu');
+    const currencyLabel = document.getElementById('currencyLabel');
+    function syncCurrencyUi() {
+        currencyLabel.textContent = currency.toUpperCase();
+        currencyMenu.querySelectorAll('[data-currency]').forEach(btn => {
+            const active = btn.dataset.currency === currency;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+    }
+    function closeCurrencyMenu() {
+        currencyMenu.hidden = true;
+        currencyBtn.setAttribute('aria-expanded', 'false');
+    }
+    syncCurrencyUi();
+    currencyBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const open = currencyMenu.hidden;
+        currencyMenu.hidden = !open;
+        currencyBtn.setAttribute('aria-expanded', String(open));
+    });
+    currencyMenu.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-currency]');
+        if (!btn) return;
+        closeCurrencyMenu();
+        if (btn.dataset.currency === currency) return;
+        currency = btn.dataset.currency;
         localStorage.setItem('crypto-currency', currency);
+        syncCurrencyUi();
         currentPage = 1;
         refresh(true);
+    });
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('#currencyPicker')) closeCurrencyMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeCurrencyMenu();
     });
 
     // Refresh the chart data and return its source status to the main refresh flow.
