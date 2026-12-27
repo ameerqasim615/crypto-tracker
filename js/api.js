@@ -132,7 +132,14 @@ export async function getTrendingMarkets(ids, currency = 'usd', force = false) {
 export async function getGlobal(force = false, currency = 'usd') {
     try {
         const result = await request('/global', force);
-        return { data: result.data.data, isFallback: false, isStale: result.stale, cached: result.cached };
+        const data = result.data.data;
+        // Fill the selected currency from USD if the feed omitted it.
+        for (const field of ['total_market_cap', 'total_volume']) {
+            if (data[field] && data[field][currency] == null && data[field].usd != null) {
+                data[field][currency] = data[field].usd * rateFor(currency);
+            }
+        }
+        return { data, isFallback: false, isStale: result.stale, cached: result.cached };
     } catch (error) {
         const rate = rateFor(currency);
         return {
@@ -183,6 +190,13 @@ export async function getMarketChart(days = 1, currency = 'usd') {
 export async function getCoin(id, currency = 'usd') {
     try {
         const result = await request(`/coins/${encodeURIComponent(id)}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`);
+        const market = result.data.market_data || {};
+        // Fallback coin data is USD-only; convert so PKR/EUR/GBP detail pages work.
+        for (const field of ['current_price', 'market_cap', 'total_volume', 'high_24h', 'low_24h', 'ath']) {
+            if (market[field] && market[field][currency] == null && market[field].usd != null) {
+                market[field][currency] = market[field].usd * rateFor(currency);
+            }
+        }
         return { data: result.data, isFallback: false, isStale: result.stale };
     } catch (error) {
         const fallback = fallbackCoins.find(coin => coin.id === id);

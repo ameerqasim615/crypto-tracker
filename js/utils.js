@@ -9,24 +9,26 @@ export function getCurrency() {
 export function formatPrice(value, currency = getCurrency()) {
     const number = Number(value);
     if (!Number.isFinite(number)) return '--';
-    return new Intl.NumberFormat('en-US', {
+    const formatted = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: currency.toUpperCase(),
         minimumFractionDigits: Math.abs(number) < 1 ? 4 : 2,
         maximumFractionDigits: Math.abs(number) < 1 ? 6 : 2
     }).format(number);
+    return currency.toLowerCase() === 'pkr' ? formatted.replace(/^PKR\s*/, 'Rs ') : formatted;
 }
 
 // Shorten large market values, such as market cap and trading volume.
 export function formatCompact(value, currency = getCurrency()) {
     const number = Number(value);
     if (!Number.isFinite(number)) return '--';
-    return new Intl.NumberFormat('en-US', {
+    const formatted = new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: currency.toUpperCase(),
         notation: 'compact',
         maximumFractionDigits: 2
     }).format(number);
+    return currency.toLowerCase() === 'pkr' ? formatted.replace(/^PKR\s*/, 'Rs ') : formatted;
 }
 
 // Add a plus sign to positive changes and keep percentage precision consistent.
