@@ -3,7 +3,7 @@
 Live cryptocurrency dashboard: prices, market cap, 24h change, trending coins,
 charts and coin detail pages, in USD / PKR / EUR / GBP.
 
-**Live site:** https://crypto-tracker.aq043518.workers.dev
+**Live site:** https://crypto-tracker-gray-mu.vercel.app
 
 ## Live prices
 
