@@ -1,6 +1,6 @@
 // js/main.js — main application logic (ES module entry point).
-import { getMarkets, getTrendingMarkets, getGlobal, getTrending, getMarketChart } from './api.js';
-import { renderGlobal, renderTrending, renderTable, renderWatchlist, renderChart, showDataStatus, showApiNotice, showLoading, hideLoading, showError, hideError } from './ui.js';
+import { getMarkets, getTrendingMarkets, getGlobal, getTrending, getMarketChart, getNews } from './api.js';
+import { renderGlobal, renderTrending, renderTable, renderWatchlist, renderChart, showDataStatus, showApiNotice, showLoading, hideLoading, showError, hideError, renderNews } from './ui.js';
 import { escapeHtml, formatPrice, formatPercent, debounce } from './utils.js';
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -273,6 +273,16 @@ window.addEventListener('DOMContentLoaded', () => {
         renderMarket();
         searchInput.focus();
     });
+    // Load live news once; failure shows a friendly note, never breaks the page.
+    (async () => {
+        try {
+            const newsResult = await getNews();
+            renderNews(newsResult.data);
+        } catch (_) {
+            renderNews([]);
+        }
+    })();
+
     // Retry button in the error state re-runs the full data load.
     document.getElementById('retryBtn').addEventListener('click', () => refresh(true));
 

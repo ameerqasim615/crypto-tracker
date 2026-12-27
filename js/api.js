@@ -245,3 +245,15 @@ export async function getCoinChart(id, days = 7, currency = 'usd') {
         return { data: prices, isFallback: true, error };
     }
 }
+
+// Live crypto news via the same-origin /api/news endpoint (RSS proxy).
+export async function getNews() {
+    try {
+        const response = await fetch('/api/news');
+        if (!response.ok) throw new Error('News request failed');
+        const data = await response.json();
+        return { data: data.news || [], isFallback: false };
+    } catch (error) {
+        return { data: [], isFallback: true, error };
+    }
+}

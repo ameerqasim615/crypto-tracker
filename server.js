@@ -241,7 +241,16 @@ const server = http.createServer((request, response) => {
         return;
     }
 
-    if (requestUrl.pathname.startsWith('/api/')) {
+    if (requestUrl.pathname === '/api/news') {
+        // Live crypto news (Cointelegraph RSS) for local runs.
+        const newsHandler = require('./api/news.js');
+        const res = {
+            setHeader: (name, value) => response.setHeader(name, value),
+            status(code) { response.statusCode = code; return this; },
+            json(data) { response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify(data)); }
+        };
+        newsHandler(request, res);
+    } else if (requestUrl.pathname.startsWith('/api/')) {
         proxyApi(request, response, requestUrl);
     } else {
         serveStatic(request, response, requestUrl);

@@ -212,3 +212,25 @@ export function hideError() {
     const el = document.getElementById('errorState');
     if (el) el.hidden = true;
 }
+
+// News cards: headline, source, time; click opens the original story.
+export function renderNews(news) {
+    const container = document.getElementById('newsGrid');
+    if (!container) return;
+    if (!news.length) {
+        container.innerHTML = '<p class="stat-note">News is temporarily unavailable. Please refresh in a few minutes.</p>';
+        return;
+    }
+    container.innerHTML = news.map(item => {
+        const when = item.publishedAt ? new Date(item.publishedAt) : null;
+        const time = when && !Number.isNaN(when) ? when.toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+        return `<a class="news-card" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">
+            ${item.image ? `<img class="news-image" src="${escapeHtml(item.image)}" alt="" loading="lazy">` : ''}
+            <div class="news-body">
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.description)}</p>
+                <span class="news-meta">${escapeHtml(item.source)}${time ? ' · ' + time : ''}</span>
+            </div>
+        </a>`;
+    }).join('');
+}

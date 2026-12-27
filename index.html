@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css?v=modules-5">
+    <link rel="stylesheet" href="css/style.css?v=news-1">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -237,8 +237,21 @@
             </div>
         </section>
 
+        <!-- NEWS -->
+        <section class="news-section" id="news">
+            <div class="section-header">
+                <div>
+                    <h2>Latest Crypto News</h2>
+                    <p>Live headlines from Cointelegraph</p>
+                </div>
+            </div>
+            <div id="newsGrid" class="news-grid">
+                <p class="stat-note">Loading latest crypto news...</p>
+            </div>
+        </section>
+
         <!-- FOOTER -->
-        <footer id="news">
+        <footer>
             <div class="logo">
                 <span class="logo-icon">₿</span>
                 Crypto<span class="yellow">Tracker</span>
@@ -254,7 +267,7 @@
     </main>
 
     <!-- Load shared helpers and API access before the dashboard controller. -->
-    <script type="module" src="js/main.js?v=modules-5"></script>
+    <script type="module" src="js/main.js?v=news-1"></script>
 
 </body>
 </html>
