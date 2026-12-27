@@ -456,8 +456,8 @@ window.addEventListener('DOMContentLoaded', () => {
         menuModalTitle.textContent = 'Menu';
         menuModalContent.innerHTML = `
             <nav class="menu-main-list">
-                <a class="menu-main-item active" href="index.html#markets"><span>Markets</span></a>
-                <a class="menu-main-item" href="index.html#trending"><span>Trending</span></a>
+                <a class="menu-main-item active" href="index.html#trending"><span>Trending</span></a>
+                <a class="menu-main-item" href="index.html#markets"><span>Markets</span></a>
                 <a class="menu-main-item" href="index.html#watchlist"><span>Watchlist</span></a>
                 <a class="menu-main-item" href="index.html#news"><span>News</span></a>
             </nav>
